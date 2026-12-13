@@ -17,6 +17,26 @@
     return `./article.html?id=${encodeURIComponent(a.id)}`;
   }
 
+  function renderCourseCard(brief) {
+    if (!brief || !brief.course) return;
+    const stats = brief.stats || {};
+    const sHost = document.getElementById('ai-course-stats');
+    if (sHost) {
+      sHost.innerHTML = [
+        `<span><b>${stats.lessons || 0}</b> 节课时</span>`,
+        `<span><b>${stats.themes || 0}</b> 大主题</span>`,
+        `<span>${HY.escapeHtml(stats.lastDate || '')} 更新</span>`
+      ].join('');
+    }
+    const lHost = document.getElementById('ai-course-latest');
+    if (lHost) {
+      const latest = brief.latest || [];
+      lHost.innerHTML = latest.length ? latest.slice(0, 3).map((l) => `
+        <li><a href="./course.html">${HY.escapeHtml(l.title)}</a><span>${HY.escapeHtml(l.date)}</span></li>`).join('')
+        : '<li class="empty" style="padding:8px 0">课程即将上线</li>';
+    }
+  }
+
   function renderStats(stats, channel) {
     const s = stats || {};
     document.getElementById('ai-stats').innerHTML = [
@@ -112,6 +132,7 @@
     list.innerHTML = '<li class="empty">加载中…</li>';
     try {
       const res = await HY.api(`./api/v1/ai?page=${page}&pageSize=12`);
+      renderCourseCard(res.course);
       renderStats(res.stats, res.channel);
       renderTracksMini(res.tracks);
       renderLead(res.lead);
