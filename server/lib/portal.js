@@ -2,6 +2,7 @@
  * 门户聚合层 —— 首页 / 频道页 / 榜单 / App 信息流 / 增量同步
  */
 const svc = require('./news-service');
+const course = require('./course-service');
 const { getSite, getChannel, getChannelName, CHANNELS } = require('./config');
 
 /** 头条：人工编排优先，不足时用热度补齐 */
@@ -259,6 +260,7 @@ function getAiView({ page = 1, pageSize = 12 } = {}) {
   const week = 7 * 86400000;
   return {
     channel,
+    course: course.getBrief(), // 支撑内容：一舟一课（课程 + 前沿资讯，两者兼顾）
     lead: byHot[0] ? svc.omitContent(byHot[0]) : null,
     tracks,
     timeline: [...groups.entries()].slice(0, 7).map(([date, items]) => ({ date, items })),

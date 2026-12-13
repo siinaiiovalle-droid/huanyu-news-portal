@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一舟一课 · AI 前沿技术与商业实战 - 寰宇新闻网 AI 瞭望台</title>
+  <meta name="description" content="一舟一课：李一舟主讲的 AI 前沿技术系统课程。每周一课，涵盖前沿技术、真实实操与趋势展望，是寰宇新闻网 AI 瞭望台的支撑内容之一。">
+  <meta name="keywords" content="一舟一课,李一舟,AI课程,大模型,智能体,AI实操,AI趋势,寰宇新闻网">
+  <link rel="icon" href="/api/v1/placeholder?w=64&h=64&text=课">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="crumb"><a href="/">首页</a> › <a href="/ai.html">AI 瞭望台</a> › <span>一舟一课</span></div>
+
+    <!-- 课程头图 -->
+    <section class="course-hero">
+      <div class="course-hero-main">
+        <div class="course-badge">COURSE · 一舟一课</div>
+        <h1 id="course-name">一舟一课</h1>
+        <p class="course-subtitle" id="course-subtitle">AI 前沿技术与商业实战系统课</p>
+        <p class="course-tagline" id="course-tagline"></p>
+        <div class="course-meta">
+          <span>主讲 · <b id="course-teacher">李一舟</b></span>
+          <span id="course-period">2026-06 — 持续更新</span>
+        </div>
+        <div class="course-stats" id="course-stats"></div>
+      </div>
+      <aside class="course-hero-side">
+        <div class="course-side-head">课程 × 前沿资讯</div>
+        <p id="course-intro"></p>
+        <a class="course-back-ai" href="/ai.html">返回 AI 瞭望台 · 看最新前沿速递 →</a>
+      </aside>
+    </section>
+
+    <!-- 双线并行说明 -->
+    <div class="course-dual">
+      <div class="dual-item">
+        <span class="dual-ico">⚡</span>
+        <div><b>资讯线 · 快</b><span>AI 瞭望台每日自动采集大模型、算力、智能体与治理四条赛道的最新动态</span></div>
+      </div>
+      <div class="dual-plus">＋</div>
+      <div class="dual-item">
+        <span class="dual-ico">🎓</span>
+        <div><b>课程线 · 深</b><span>一舟一课系统拆解技术原理、真实工作流与商业落地，可反复研习</span></div>
+      </div>
+      <div class="dual-eq">=</div>
+      <div class="dual-result"><b>两者兼顾</b><span>前沿快讯 + 系统课程</span></div>
+    </div>
+
+    <div class="layout course-layout">
+      <div>
+        <!-- 筛选：主题 -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">全部课时</div>
+            <span class="card-more" id="course-count"></span>
+          </div>
+          <div class="course-filters">
+            <div class="filter-chips" id="course-themes"></div>
+            <div class="course-search">
+              <input type="search" id="course-q" placeholder="搜课程标题 / 关键词…">
+              <button id="course-q-btn" aria-label="搜索">🔍</button>
+            </div>
+          </div>
+          <div class="lesson-list" id="lesson-list"><div class="skeleton" style="height:300px"></div></div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card course-guide-card">
+          <div class="card-head"><div class="card-title">课程说明</div></div>
+          <p class="course-note" id="course-note"></p>
+          <div class="course-tags" id="course-quick-tags"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">最新课时</div><span class="card-more">近期更新</span></div>
+          <div class="timeline" id="course-latest"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">配套资料</div><span class="card-more">课件 / 手册 / 案例</span></div>
+          <ul class="course-material-list" id="course-materials"></ul>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg,#5b1fa8,#7e22ce);color:#fff;">
+          <div style="font-size:16px;font-weight:700;margin-bottom:6px;">关于本栏目</div>
+          <p style="margin:0;font-size:13px;opacity:.9;line-height:1.85;">
+            课程内容是 AI 瞭望台的支撑之一，与每日前沿资讯共同构成「资讯 + 课程」双线内容。课程录音总结与课件由学员提供，整理后可供系统性研习。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/course.js"></script>
+</body>
+</html>

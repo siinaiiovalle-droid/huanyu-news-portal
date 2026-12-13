@@ -38,6 +38,9 @@ async function check(name, path, options = {}, assert) {
   await check('视频页 HTML', '/video.html');
   await check('搜索页 HTML', '/search.html?q=%E7%AE%97%E5%8A%9B');
   await check('后台页 HTML', '/admin.html');
+  await check('课程专题页 HTML', '/course.html', {}, (b) => (String(b).includes('一舟一课') ? '' : '页面结构异常'));
+  await check('单节课时页 HTML', '/lesson.html?id=20261212', {}, (b) => (String(b).includes('lesson-page') ? '' : '页面结构异常'));
+  await check('AI 瞭望台页 HTML', '/ai.html', {}, (b) => (String(b).includes('ai-support-strip') ? '' : '缺少支撑内容入口'));
   await check('本地图片资源', '/img/tech-ai.png');
   await check('占位图服务', '/api/v1/placeholder?w=400&h=200&text=demo');
 
@@ -57,6 +60,17 @@ async function check(name, path, options = {}, assert) {
   await check('焦点榜', '/api/v1/rank?type=focus&size=5');
   await check('头条榜', '/api/v1/rank?type=headline&size=5');
   await check('热门标签', '/api/v1/tags?size=8');
+
+  console.log('\n[一舟一课 · AI 瞭望台支撑内容]');
+  const courseView = await check('课程主页', '/api/v1/course', {}, (b) => (b.data.lessons && b.data.lessons.length ? '' : '课时为空'));
+  await check('课程摘要', '/api/v1/course/brief', {}, (b) => (b.data.latest && b.data.latest.length ? '' : '缺少最新课时'));
+  await check('课程主题筛选', '/api/v1/course?theme=frontier', {}, (b) => (b.data.theme === 'frontier' ? '' : '主题筛选未生效'));
+  await check('课程搜索', '/api/v1/course?q=Agent', {}, (b) => (b.data.q === 'Agent' ? '' : '搜索参数未回显'));
+  const firstLesson = courseView && courseView.data.lessons[0] && courseView.data.lessons[0].id;
+  const detail = await check('课时详情', `/api/v1/course/${firstLesson}`, {}, (b) => (b.data.lesson && b.data.lesson.title ? '' : '缺少课时详情'));
+  await check('课时含文件清单', `/api/v1/course/${firstLesson}`, {}, (b) => (b.data.lesson && b.data.lesson.files && b.data.lesson.files.length ? '' : '缺少文件清单'));
+  await check('课时含上/下一节结构', `/api/v1/course/${firstLesson}`, {}, (b) => ('prev' in b.data && 'next' in b.data ? '' : '缺少导航字段'));
+  await check('AI 页含课程支撑数据', '/api/v1/ai', {}, (b) => (b.data.course && b.data.course.latest ? '' : '缺少课程支撑数据'));
 
   console.log('\n[互动接口]');
   await check('评论列表', `/api/v1/comments?articleId=${id}`);

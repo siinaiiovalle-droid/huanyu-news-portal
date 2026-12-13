@@ -15,7 +15,7 @@ const tls = require('tls');
 const { URL } = require('url');
 const { keywordsFromTitle } = require('./keywords');
 
-const UA = 'HuanYuNewsBot/1.0 (+content-sync)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 function envProxy() {
   return process.env.HTTPS_PROXY || process.env.https_proxy
@@ -124,8 +124,32 @@ function parseFeed(xml) {
   return items;
 }
 
+/** 直连取数：https 走 TLS，http 走明文（无代理场景） */
+function directGet(u, { timeout = 12000, headers = {} } = {}) {
+  return new Promise((resolve, reject) => {
+    const target = new URL(u);
+    const mod = target.protocol === 'https:' ? https : http;
+    const port = Number(target.port) || (target.protocol === 'https:' ? 443 : 80);
+    const req = mod.request({
+      host: target.hostname,
+      port,
+      path: `${target.pathname}${target.search}`,
+      servername: target.protocol === 'https:' ? target.hostname : undefined,
+      headers: { 'User-Agent': UA, ...headers, Host: target.host }
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+    });
+    req.setTimeout(timeout, () => req.destroy(new Error('请求超时')));
+    req.on('error', reject);
+    req.end();
+  });
+}
+
 /** 明文 HTTP 取数（可经代理绝对地址） */
 function plainGet(u, { timeout = 12000, proxy = '', headers = {} } = {}) {
+  if (!proxy) return directGet(u, { timeout, headers });
   return new Promise((resolve, reject) => {
     const target = new URL(u);
     const via = proxy ? new URL(proxy) : null;

@@ -15,6 +15,7 @@ const auth = require('./lib/auth');
 const mall = require('./lib/mall-service');
 const pipeline = require('./lib/pipeline');
 const image = require('./lib/image-service');
+const course = require('./lib/course-service');
 
 const PORT = Number(process.env.PORT || 3000);
 const app = new App({ staticDir: path.resolve(__dirname, '../public') });
@@ -226,6 +227,17 @@ app.get('/api/v1/video', (req, res) =>
 app.get('/api/v1/ai', (req, res) =>
   ok(res, portal.getAiView({ page: int(req.query.page, 1), pageSize: int(req.query.pageSize, 12) }))
 );
+
+/* ------------------------------ 一舟一课（AI 瞭望台支撑内容） ------------------------------ */
+app.get('/api/v1/course', (req, res) =>
+  ok(res, course.getView({ theme: String(req.query.theme || ''), q: String(req.query.q || '') }))
+);
+app.get('/api/v1/course/brief', (req, res) => ok(res, course.getBrief()));
+app.get('/api/v1/course/:id', (req, res) => {
+  const detail = course.getLesson(req.params.id);
+  if (!detail) return fail(res, '课时不存在', 404);
+  ok(res, detail);
+});
 
 app.get('/api/v1/rank', (req, res) => {
   const type = req.query.type || 'hot';

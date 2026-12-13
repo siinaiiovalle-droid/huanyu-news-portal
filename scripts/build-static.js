@@ -17,7 +17,7 @@ const PORT = Number(process.env.STATIC_PORT || 4799);
 const BASE = `http://127.0.0.1:${PORT}`;
 const DROP = new Set(['uid', 'token', '_', 't', 'ts']);
 // 页面清单：toRelative 靠它把 /xxx.html 改成 ./xxx.html（缺一个，导航到该页就会 404）
-const PAGES = ['index', 'channel', 'article', 'video', 'search', 'square', 'admin', 'mall', 'ai'];
+const PAGES = ['index', 'channel', 'article', 'video', 'search', 'square', 'admin', 'mall', 'ai', 'course', 'lesson'];
 
 function request(urlStr, method = 'GET', body) {
   return new Promise((resolve, reject) => {
@@ -95,6 +95,15 @@ async function collectUrls() {
   for (let p = 1; p <= 3; p += 1) push(`/api/v1/video?page=${p}&pageSize=12`);
   // AI 瞭望台：赛道、时间线、热词全靠这一个接口，缺了整页就是空壳
   for (let p = 1; p <= 3; p += 1) push(`/api/v1/ai?page=${p}&pageSize=12`);
+
+  /* 一舟一课：课程主页 / 摘要 / 各主题筛选 / 每节详情，静态版缺快照就是空壳 */
+  push('/api/v1/course');
+  push('/api/v1/course/brief');
+  const courseView = await getData('/api/v1/course');
+  if (courseView) {
+    (courseView.themes || []).forEach((t) => push(`/api/v1/course?theme=${encodeURIComponent(t.id)}`));
+    (courseView.lessons || []).forEach((l) => push(`/api/v1/course/${encodeURIComponent(l.id)}`));
+  }
 
   const channels = (await getData('/api/v1/channels')) || [];
   channels.forEach((c) => {
@@ -353,7 +362,7 @@ async function main() {
     '',
     '由 `npm run build:static` 自动生成，请勿手改（下次构建会覆盖）。',
     '',
-    `- 页面：index / channel / article / video / search / square / admin / mall`,
+    `- 页面：index / channel / article / video / search / square / admin / mall / ai / course（一舟一课）/ lesson（单次课）`,
     `- 数据：${articles.length} 篇稿件、${posts.length} 条广场动态，预渲染为 api/v1/**.json（${ok} 个文件）`,
     `- 图片：${imgCount} 个素材文件随包发布`,
     '- 交互：发帖、点赞、评论、后台登录为本地模拟，存在浏览器 localStorage，不回写服务器',
