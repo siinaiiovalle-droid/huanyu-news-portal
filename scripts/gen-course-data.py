@@ -532,7 +532,7 @@ def build_digest(text, lines, highlights, sections, actions, quotes, tags, regio
     # 一句话概括：优先核心速览第一句；否则用第一个要点，剔除纯标题句
     gist = ""
     def title_like(s):
-        return bool(re.search(r"(直播课[:：]|课程总结|每周课程总结|学员从这里开始|适用Windows|面向.{0,12}学员的线上直播课|^\d{2}-\d{2})", s))
+        return bool(re.search(r"(直播课[:：]|课程总结|每周课程总结|学员从这里开始|适用Windows|面向.{0,12}学员的线上直播课|^\d{2}-\d{2}|^20\d{2}-\d{2}-\d{2})", s))
     for h in highlights:
         cand = _tidy(split_sentences(h)[0], 130) if h else ""
         if len(cand) >= 12 and not title_like(cand):
